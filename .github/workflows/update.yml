@@ -2,10 +2,13 @@ name: Auto Fetch DFCNDP
 
 on:
   schedule:
-    # 香港時間 (UTC+8) 每天 00:05, 00:30, 08:30, 12:30 自動執行 (UTC時間減8小時)
-    - cron: '5,30 16 * * *'
+    # 香港時間 (UTC+8) 每天 00:00, 00:20, 08:30, 12:30 自動執行 (UTC時間減8小時)
+    - cron: '0,20 16 * * *'
     - cron: '30 0,4 * * *'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
